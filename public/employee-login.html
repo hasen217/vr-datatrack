@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Login — VR DataTrack</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="auth-page">
+  <button type="button" class="btn-icon auth-theme-toggle" data-theme-toggle aria-label="Toggle theme"></button>
+
+  <main class="auth-card">
+    <div class="auth-brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="7" width="20" height="10" rx="3" />
+          <circle cx="8" cy="12" r="2" />
+          <circle cx="16" cy="12" r="2" />
+          <path d="M10 12h4" />
+        </svg>
+      </div>
+      <div>
+        <h1>VR DataTrack</h1>
+        <span>VR Data Collection Management</span>
+      </div>
+    </div>
+
+    <div class="auth-badge employee">Employee Portal</div>
+    <p class="auth-subtitle">Sign in with your employee account to submit daily work updates and report issues.</p>
+
+    <div id="loginError" class="form-error" role="alert"></div>
+
+    <form id="loginForm" data-portal="employee" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="email">Employee Email <span class="req">*</span></label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          class="form-control"
+          placeholder="employee@company.com"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password <span class="req">*</span></label>
+        <div class="input-password-wrap">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-control"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+          <button
+            type="button"
+            class="password-toggle"
+            data-toggle-password="password"
+            aria-label="Show password"
+          ></button>
+        </div>
+      </div>
+
+      <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block mt-16">
+        Sign In as Employee
+      </button>
+    </form>
+
+    <div class="auth-links">
+      <a href="/">← Choose Portal</a>
+      <a href="/admin-login">Admin Login →</a>
+    </div>
+
+    <div class="auth-notice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="12" y1="16" x2="12" y2="12" />
+        <line x1="12" y1="8" x2="12.01" y2="8" />
+      </svg>
+      <div>
+        All work updates are submitted transparently by employees.
+        Contact your administrator if you need an account or password reset.
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

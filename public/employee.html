@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Portal — VR DataTrack</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="10" rx="3" />
+            <circle cx="8" cy="12" r="2" />
+            <circle cx="16" cy="12" r="2" />
+            <path d="M10 12h4" />
+          </svg>
+        </div>
+        <div>
+          <div class="sidebar-brand-title">VR DataTrack</div>
+          <div class="sidebar-brand-role">Employee Portal</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Employee Navigation">
+        <button type="button" class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-view="submit-update">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <span>Daily Work Update</span>
+        </button>
+        <button type="button" class="nav-item" data-view="history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>My Work History</span>
+        </button>
+        <button type="button" class="nav-item" data-view="errors">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Error Reporting</span>
+        </button>
+        <button type="button" class="nav-item" data-view="announcements">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>Announcements</span>
+        </button>
+        <button type="button" class="nav-item" data-view="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>My Profile</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="avatar" id="sidebarAvatar">-</div>
+          <div>
+            <div class="sidebar-user-name" id="sidebarUserName">Loading...</div>
+            <div class="sidebar-user-meta" id="sidebarUserMeta"></div>
+          </div>
+        </div>
+        <button type="button" class="btn-logout" id="logoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 class="page-title" id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn btn-secondary btn-sm" id="refreshBtn" title="Refresh data">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Refresh</span>
+          </button>
+          <button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle theme"></button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view-section active">
+          <div class="welcome-banner">
+            <div>
+              <h2 id="welcomeHeading">Welcome back</h2>
+              <p id="welcomeDate">Here is your VR data collection summary.</p>
+            </div>
+            <div class="quick-actions">
+              <button type="button" class="btn btn-primary" data-goto="submit-update">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Submit Daily Update</span>
+              </button>
+              <button type="button" class="btn btn-secondary" data-goto="errors">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>Report Error</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Data Collected</span>
+                <span class="kpi-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span>
+              </div>
+              <div class="kpi-value" id="kpiTotalData">0</div>
+              <div class="kpi-meta" id="kpiCompletedQtyMeta">0 completed qty</div>
+              <div class="progress"><div class="progress-bar" id="kpiCompletionBar" style="width: 0%;"></div></div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Today's Completed Tasks</span>
+                <span class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+              </div>
+              <div class="kpi-value" id="kpiTodayCompleted">0</div>
+              <div class="kpi-meta" id="kpiTodayDataMeta">0 data collected today</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total VR Working Hours</span>
+                <span class="kpi-icon sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+              </div>
+              <div class="kpi-value" id="kpiTotalHours">0 hrs</div>
+              <div class="kpi-meta" id="kpiTodayHoursMeta">0 hrs logged today</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Pending Tasks</span>
+                <span class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+              </div>
+              <div class="kpi-value" id="kpiPendingTasks">0</div>
+              <div class="kpi-meta" id="kpiInProgressMeta">0 in progress • 0 completed</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Reported Errors</span>
+                <span class="kpi-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+              </div>
+              <div class="kpi-value" id="kpiTotalErrors">0</div>
+              <div class="kpi-meta" id="kpiOpenErrorsMeta">0 open • 0 resolved</div>
+            </div>
+          </div>
+
+          <div class="grid-main-side">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Recent Daily Data Collection</h3>
+                  <p class="card-subtitle">Your last 7 active days of submitted updates</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-box sm"><canvas id="empTrendChart"></canvas></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Announcements</h3>
+                  <p class="card-subtitle">Latest updates from administration</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" data-goto="announcements">View All</button>
+              </div>
+              <div class="card-body" id="dashAnnouncements"></div>
+            </div>
+          </div>
+
+          <div class="card mb-20">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Daily Work Summary (Today)</h3>
+                <p class="card-subtitle">Tasks submitted by you for today</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" data-goto="history">View Full History</button>
+            </div>
+            <div class="table-wrap" id="dashTodaySummary"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Recent Work Updates</h3>
+              </div>
+              <div class="table-wrap" id="dashRecentUpdates"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Recent Reported Errors</h3>
+                <button type="button" class="btn btn-secondary btn-sm" data-goto="errors">Manage</button>
+              </div>
+              <div class="table-wrap" id="dashRecentErrors"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DAILY WORK UPDATE VIEW -->
+        <section id="view-submit-update" class="view-section">
+          <div class="card" style="max-width: 820px;">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Submit Daily Work Update</h3>
+                <p class="card-subtitle">Your update is saved directly to the database and visible to Admin immediately.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="workUpdateError" class="form-error" role="alert"></div>
+              <form id="workUpdateForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="wuDate">Date <span class="req">*</span></label>
+                    <input type="date" id="wuDate" class="form-control" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="wuEmployeeName">Employee Name (Auto)</label>
+                    <input type="text" id="wuEmployeeName" class="form-control" readonly />
+                  </div>
+
+                  <div class="form-group full">
+                    <label class="form-label" for="wuTaskName">Task Name <span class="req">*</span></label>
+                    <input type="text" id="wuTaskName" class="form-control" maxlength="160" placeholder="e.g., Indoor Room Mapping Batch #14" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="wuTotalCollected">Total Data Collected <span class="req">*</span></label>
+                    <input type="number" id="wuTotalCollected" class="form-control" min="0" step="1" placeholder="e.g., 120" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="wuCompletedQty">Completed Quantity <span class="req">*</span></label>
+                    <input type="number" id="wuCompletedQty" class="form-control" min="0" step="1" placeholder="e.g., 110" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="wuHours">Working Hours <span class="req">*</span></label>
+                    <input type="number" id="wuHours" class="form-control" min="0.1" max="24" step="0.25" placeholder="e.g., 7.5" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="wuStatus">Task Status <span class="req">*</span></label>
+                    <select id="wuStatus" class="form-control" required>
+                      <option value="In Progress">In Progress</option>
+                      <option value="Completed">Completed</option>
+                      <option value="Pending">Pending</option>
+                      <option value="Blocked">Blocked</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group full">
+                    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:4px;">
+                      <span>Completion Preview</span>
+                      <span id="wuPreviewPct">0%</span>
+                    </div>
+                    <div class="progress"><div class="progress-bar green" id="wuPreviewBar" style="width: 0%;"></div></div>
+                  </div>
+
+                  <div class="form-group full">
+                    <label class="form-label" for="wuDescription">Work Description <span class="req">*</span></label>
+                    <textarea id="wuDescription" class="form-control" maxlength="2000" placeholder="Describe what was completed, any quality notes, or next steps..." required></textarea>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="reset" class="btn btn-secondary" id="wuResetBtn">Clear Form</button>
+                  <button type="submit" class="btn btn-primary" id="wuSubmitBtn">Submit Update</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- MY WORK HISTORY VIEW -->
+        <section id="view-history" class="view-section">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">My Work History</h3>
+                <p class="card-subtitle">View, edit, or manage only your own submitted records.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-goto="submit-update">+ New Update</button>
+            </div>
+            <div class="card-body">
+              <div class="toolbar">
+                <input type="search" id="histSearch" class="form-control search-input" placeholder="Search task or description..." />
+                <select id="histStatus" class="form-control">
+                  <option value="">All Statuses</option>
+                  <option value="Completed">Completed</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Blocked">Blocked</option>
+                </select>
+                <input type="date" id="histFrom" class="form-control" title="From date" />
+                <input type="date" id="histTo" class="form-control" title="To date" />
+                <button type="button" class="btn btn-secondary btn-sm" id="histClearBtn">Clear</button>
+              </div>
+              <div class="table-wrap" id="historyTableWrap"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ERROR REPORTING VIEW -->
+        <section id="view-errors" class="view-section">
+          <div class="grid-main-side">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Report an Error</h3>
+                  <p class="card-subtitle">Submit technical, hardware, or data quality issues for review.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div id="errFormError" class="form-error" role="alert"></div>
+                <form id="errorReportForm" novalidate>
+                  <div class="form-grid">
+                    <div class="form-group full">
+                      <label class="form-label" for="erTitle">Error Title <span class="req">*</span></label>
+                      <input type="text" id="erTitle" class="form-control" maxlength="180" placeholder="Brief summary of the issue" required />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="erTaskName">Task Name <span class="req">*</span></label>
+                      <input type="text" id="erTaskName" class="form-control" maxlength="160" placeholder="Affected task name" required />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="erCategory">Error Category <span class="req">*</span></label>
+                      <select id="erCategory" class="form-control" required>
+                        <option value="Hardware / Headset">Hardware / Headset</option>
+                        <option value="Software / App">Software / App</option>
+                        <option value="Data Quality">Data Quality</option>
+                        <option value="Network / Sync">Network / Sync</option>
+                        <option value="Calibration">Calibration</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="erDateTime">Date &amp; Time <span class="req">*</span></label>
+                      <input type="datetime-local" id="erDateTime" class="form-control" required />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="erScreenshot">Screenshot / Image (Optional)</label>
+                      <input type="file" id="erScreenshot" class="form-control" accept="image/png,image/jpeg,image/webp,image/gif" />
+                      <span class="form-hint">PNG, JPG, WEBP, or GIF up to 5 MB.</span>
+                    </div>
+                    <div class="form-group full">
+                      <div class="file-preview" id="erFilePreview">
+                        <img id="erPreviewImg" alt="Screenshot preview" />
+                        <div>
+                          <div class="cell-main" id="erPreviewName"></div>
+                          <button type="button" class="btn btn-secondary btn-sm mt-12" id="erRemoveFileBtn">Remove Image</button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group full">
+                      <label class="form-label" for="erDescription">Error Description <span class="req">*</span></label>
+                      <textarea id="erDescription" class="form-control" maxlength="3000" placeholder="Explain what happened, steps to reproduce, and impact..." required></textarea>
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button type="reset" class="btn btn-secondary" id="erResetBtn">Clear</button>
+                    <button type="submit" class="btn btn-primary" id="erSubmitBtn">Submit Error Report</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Status Guide</h3>
+                  <p class="card-subtitle">How error reports are tracked</p>
+                </div>
+              </div>
+              <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+                <div>
+                  <span class="badge badge-danger">Open</span>
+                  <p class="cell-sub mt-12" style="margin-top:4px;">Submitted and awaiting admin review. You can delete reports while Open.</p>
+                </div>
+                <div>
+                  <span class="badge badge-info">In Progress</span>
+                  <p class="cell-sub" style="margin-top:4px;">Administrator or technical team is actively investigating the issue.</p>
+                </div>
+                <div>
+                  <span class="badge badge-success">Resolved</span>
+                  <p class="cell-sub" style="margin-top:4px;">Issue has been resolved. Review admin response notes in the table below.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">My Reported Errors</h3>
+            </div>
+            <div class="card-body">
+              <div class="toolbar">
+                <input type="search" id="erSearch" class="form-control search-input" placeholder="Search title, task, or description..." />
+                <select id="erFilterStatus" class="form-control">
+                  <option value="">All Statuses</option>
+                  <option value="Open">Open</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+                <select id="erFilterCategory" class="form-control">
+                  <option value="">All Categories</option>
+                  <option value="Hardware / Headset">Hardware / Headset</option>
+                  <option value="Software / App">Software / App</option>
+                  <option value="Data Quality">Data Quality</option>
+                  <option value="Network / Sync">Network / Sync</option>
+                  <option value="Calibration">Calibration</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="table-wrap" id="errorsTableWrap"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ANNOUNCEMENTS VIEW -->
+        <section id="view-announcements" class="view-section">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Team Announcements</h3>
+                <p class="card-subtitle">Important notices and updates posted by administrators</p>
+              </div>
+            </div>
+            <div class="card-body" id="announcementsList"></div>
+          </div>
+        </section>
+
+        <!-- PROFILE VIEW -->
+        <section id="view-profile" class="view-section">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Employee Profile</h3>
+              </div>
+              <div class="card-body">
+                <div class="profile-header">
+                  <div class="avatar avatar-lg" id="profileAvatar">-</div>
+                  <div>
+                    <h3 id="profileDisplayName">-</h3>
+                    <p class="cell-sub" id="profileDisplayRole">-</p>
+                  </div>
+                </div>
+                <div class="profile-meta-grid">
+                  <div class="meta-box">
+                    <div class="meta-box-label">Employee Code</div>
+                    <div class="meta-box-value" id="profileCode">-</div>
+                  </div>
+                  <div class="meta-box">
+                    <div class="meta-box-label">Email</div>
+                    <div class="meta-box-value" id="profileEmail" style="word-break:break-all;">-</div>
+                  </div>
+                  <div class="meta-box">
+                    <div class="meta-box-label">Department</div>
+                    <div class="meta-box-value" id="profileDepartment">-</div>
+                  </div>
+                  <div class="meta-box">
+                    <div class="meta-box-label">Designation</div>
+                    <div class="meta-box-value" id="profileDesignation">-</div>
+                  </div>
+                </div>
+                <div id="profileFormError" class="form-error" role="alert"></div>
+                <form id="profileForm" novalidate>
+                  <div class="form-group">
+                    <label class="form-label" for="profileFullName">Full Name <span class="req">*</span></label>
+                    <input type="text" id="profileFullName" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profilePhone">Phone Number</label>
+                    <input type="tel" id="profilePhone" class="form-control" placeholder="+91 98765 43210" />
+                  </div>
+                  <button type="submit" class="btn btn-primary">Save Profile</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Change Password</h3>
+              </div>
+              <div class="card-body">
+                <div id="passwordFormError" class="form-error" role="alert"></div>
+                <form id="passwordForm" novalidate>
+                  <div class="form-group">
+                    <label class="form-label" for="currentPassword">Current Password <span class="req">*</span></label>
+                    <div class="input-password-wrap">
+                      <input type="password" id="currentPassword" class="form-control" required />
+                      <button type="button" class="password-toggle" data-toggle-password="currentPassword" aria-label="Show password"></button>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="newPassword">New Password <span class="req">*</span></label>
+                    <div class="input-password-wrap">
+                      <input type="password" id="newPassword" class="form-control" minlength="8" required />
+                      <button type="button" class="password-toggle" data-toggle-password="newPassword" aria-label="Show password"></button>
+                    </div>
+                    <span class="form-hint">Minimum 8 characters.</span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="confirmPassword">Confirm New Password <span class="req">*</span></label>
+                    <input type="password" id="confirmPassword" class="form-control" minlength="8" required />
+                  </div>
+                  <button type="submit" class="btn btn-primary">Update Password</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/vendor/chart.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/employee.js"></script>
+</body>
+</html>

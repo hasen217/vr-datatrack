@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VR DataTrack — Select Login Portal</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="auth-page">
+  <button type="button" class="btn-icon auth-theme-toggle" data-theme-toggle aria-label="Toggle theme"></button>
+
+  <main class="auth-card portal-card-wrap">
+    <div class="auth-brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="7" width="20" height="10" rx="3" />
+          <circle cx="8" cy="12" r="2" />
+          <circle cx="16" cy="12" r="2" />
+          <path d="M10 12h4" />
+        </svg>
+      </div>
+      <div>
+        <h1>VR DataTrack</h1>
+        <span>VR Data Collection Management System</span>
+      </div>
+    </div>
+
+    <p class="auth-subtitle">Choose your login portal to continue:</p>
+
+    <div class="portal-grid">
+      <a class="portal-option" href="/employee-login">
+        <div class="portal-option-icon employee" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </div>
+        <h2>Employee Login</h2>
+        <p>Submit daily work updates, track your tasks, hours, and report errors.</p>
+        <span class="btn btn-primary btn-sm" style="align-self:flex-start;">Go to Employee Login →</span>
+      </a>
+
+      <a class="portal-option" href="/admin-login">
+        <div class="portal-option-icon admin" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+        </div>
+        <h2>Admin Login</h2>
+        <p>Manage employees, review updates &amp; errors, view analytics, and export reports.</p>
+        <span class="btn btn-success btn-sm" style="align-self:flex-start;">Go to Admin Login →</span>
+      </a>
+    </div>
+
+    <div class="auth-notice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="12" y1="16" x2="12" y2="12" />
+        <line x1="12" y1="8" x2="12.01" y2="8" />
+      </svg>
+      <div>
+        All work updates and error reports are submitted transparently by employees.
+        Need an account or password reset? Contact your administrator.
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

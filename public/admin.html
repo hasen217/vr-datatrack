@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal — VR DataTrack</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="10" rx="3" />
+            <circle cx="8" cy="12" r="2" />
+            <circle cx="16" cy="12" r="2" />
+            <path d="M10 12h4" />
+          </svg>
+        </div>
+        <div>
+          <div class="sidebar-brand-title">VR DataTrack</div>
+          <div class="sidebar-brand-role">Admin Console</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Admin Navigation">
+        <button type="button" class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-view="employees">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Employees</span>
+        </button>
+        <button type="button" class="nav-item" data-view="updates">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Work Updates</span>
+        </button>
+        <button type="button" class="nav-item" data-view="errors">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Error Reports</span>
+        </button>
+        <button type="button" class="nav-item" data-view="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Reports &amp; Analytics</span>
+        </button>
+        <button type="button" class="nav-item" data-view="announcements">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>Announcements</span>
+        </button>
+        <button type="button" class="nav-item" data-view="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>My Profile</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="avatar" id="sidebarAvatar">-</div>
+          <div>
+            <div class="sidebar-user-name" id="sidebarUserName">Loading...</div>
+            <div class="sidebar-user-meta" id="sidebarUserMeta"></div>
+          </div>
+        </div>
+        <button type="button" class="btn-logout" id="logoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 class="page-title" id="pageTitle">Admin Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn btn-secondary btn-sm" id="refreshBtn" title="Refresh data">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Refresh</span>
+          </button>
+          <button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle theme"></button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view-section active">
+          <div class="welcome-banner">
+            <div>
+              <h2>Operations Overview</h2>
+              <p id="adminDashDate">Real-time summary from employee-submitted records.</p>
+            </div>
+            <div class="quick-actions">
+              <button type="button" class="btn btn-primary" id="dashAddEmpBtn">+ Add Employee</button>
+              <button type="button" class="btn btn-secondary" data-goto="reports">View Reports</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Employees</span>
+                <span class="kpi-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
+              </div>
+              <div class="kpi-value" id="akpiEmployees">0</div>
+              <div class="kpi-meta" id="akpiActiveEmployeesMeta">0 active accounts</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Data Collected</span>
+                <span class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span>
+              </div>
+              <div class="kpi-value" id="akpiTotalData">0</div>
+              <div class="kpi-meta" id="akpiCompletionMeta">0% completion rate</div>
+              <div class="progress"><div class="progress-bar green" id="akpiCompletionBar" style="width:0%;"></div></div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total VR Hours</span>
+                <span class="kpi-icon sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+              </div>
+              <div class="kpi-value" id="akpiTotalHours">0 hrs</div>
+              <div class="kpi-meta" id="akpiTodayHoursMeta">0 hrs today • 0 updates today</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Completed / Pending Tasks</span>
+                <span class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+              </div>
+              <div class="kpi-value" id="akpiCompletedTasks">0</div>
+              <div class="kpi-meta" id="akpiPendingMeta">0 pending • 0 in progress</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Reported Errors</span>
+                <span class="kpi-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+              </div>
+              <div class="kpi-value" id="akpiTotalErrors">0</div>
+              <div class="kpi-meta" id="akpiOpenErrorsMeta">0 open • 0 resolved</div>
+            </div>
+          </div>
+
+          <div class="grid-main-side">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Daily Data Collection Trend</h3>
+                  <p class="card-subtitle">Combined employee submissions (last 14 active days)</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-box"><canvas id="adminDailyChart"></canvas></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Task Status Overview</h3>
+                  <p class="card-subtitle">All submitted task updates</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-box"><canvas id="adminStatusChart"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-main-side">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Latest Work Updates</h3>
+                <button type="button" class="btn btn-secondary btn-sm" data-goto="updates">View All</button>
+              </div>
+              <div class="table-wrap" id="adminDashUpdates"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Top Contributors</h3>
+                <button type="button" class="btn btn-secondary btn-sm" data-goto="employees">Manage</button>
+              </div>
+              <div class="table-wrap" id="adminDashTopEmployees"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Recent Error Reports</h3>
+              <button type="button" class="btn btn-secondary btn-sm" data-goto="errors">Manage Errors</button>
+            </div>
+            <div class="table-wrap" id="adminDashErrors"></div>
+          </div>
+        </section>
+
+        <!-- EMPLOYEES VIEW -->
+        <section id="view-employees" class="view-section">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Employee Management</h3>
+                <p class="card-subtitle">Create accounts, monitor individual performance, and manage access.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="addEmployeeBtn">+ Add Employee</button>
+            </div>
+            <div class="card-body">
+              <div class="toolbar">
+                <input type="search" id="empSearch" class="form-control search-input" placeholder="Search name, email, code, designation..." />
+                <select id="empFilterStatus" class="form-control">
+                  <option value="">All Statuses</option>
+                  <option value="active">Active</option>
+                  <option value="inactive">Inactive</option>
+                </select>
+                <select id="empFilterDept" class="form-control">
+                  <option value="">All Departments</option>
+                </select>
+                <button type="button" class="btn btn-secondary btn-sm" id="empClearFiltersBtn">Clear</button>
+              </div>
+              <div class="table-wrap" id="employeesTableWrap"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WORK UPDATES VIEW -->
+        <section id="view-updates" class="view-section">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">All Daily Work Updates</h3>
+                <p class="card-subtitle">Review employee submissions in real time and add feedback notes.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="toolbar">
+                <input type="search" id="updSearch" class="form-control search-input" placeholder="Search employee, task, or description..." />
+                <select id="updFilterEmp" class="form-control">
+                  <option value="">All Employees</option>
+                </select>
+                <select id="updFilterStatus" class="form-control">
+                  <option value="">All Statuses</option>
+                  <option value="Completed">Completed</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Blocked">Blocked</option>
+                </select>
+                <input type="date" id="updFrom" class="form-control" title="From date" />
+                <input type="date" id="updTo" class="form-control" title="To date" />
+                <button type="button" class="btn btn-secondary btn-sm" id="updClearBtn">Clear</button>
+              </div>
+              <div class="table-wrap" id="adminUpdatesTableWrap"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ERROR REPORTS VIEW -->
+        <section id="view-errors" class="view-section">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Employee Error Reports</h3>
+                <p class="card-subtitle">Inspect screenshots, update status, and send resolution notes.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="toolbar">
+                <input type="search" id="errSearch" class="form-control search-input" placeholder="Search title, task, employee..." />
+                <select id="errFilterEmp" class="form-control">
+                  <option value="">All Employees</option>
+                </select>
+                <select id="errFilterStatus" class="form-control">
+                  <option value="">All Statuses</option>
+                  <option value="Open">Open</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+                <select id="errFilterCategory" class="form-control">
+                  <option value="">All Categories</option>
+                  <option value="Hardware / Headset">Hardware / Headset</option>
+                  <option value="Software / App">Software / App</option>
+                  <option value="Data Quality">Data Quality</option>
+                  <option value="Network / Sync">Network / Sync</option>
+                  <option value="Calibration">Calibration</option>
+                  <option value="Other">Other</option>
+                </select>
+                <button type="button" class="btn btn-secondary btn-sm" id="errClearBtn">Clear</button>
+              </div>
+              <div class="table-wrap" id="adminErrorsTableWrap"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- REPORTS & ANALYTICS VIEW -->
+        <section id="view-reports" class="view-section">
+          <div class="card mb-20">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Reports &amp; Analytics</h3>
+                <p class="card-subtitle">All figures and exports are generated strictly from database records.</p>
+              </div>
+              <div class="quick-actions">
+                <button type="button" class="btn btn-success btn-sm" id="exportExcelBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Export Excel</span>
+                </button>
+                <button type="button" class="btn btn-danger btn-sm" id="exportPdfBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Export PDF</span>
+                </button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="toolbar" style="margin-bottom:0;">
+                <select id="repPeriod" class="form-control">
+                  <option value="daily">Daily (Today)</option>
+                  <option value="weekly">Weekly (Last 7 Days)</option>
+                  <option value="monthly" selected>Monthly (This Month)</option>
+                  <option value="all">All Time</option>
+                  <option value="custom">Custom Range</option>
+                </select>
+                <select id="repEmployee" class="form-control">
+                  <option value="">All Employees</option>
+                </select>
+                <input type="date" id="repFrom" class="form-control" style="display:none;" title="From date" />
+                <input type="date" id="repTo" class="form-control" style="display:none;" title="To date" />
+                <button type="button" class="btn btn-primary btn-sm" id="repApplyBtn">Apply Filter</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Data Collected</div>
+              <div class="kpi-value" id="rkpiCollected">0</div>
+              <div class="kpi-meta" id="rkpiCompletedQty">0 completed qty</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">VR Working Hours</div>
+              <div class="kpi-value" id="rkpiHours">0 hrs</div>
+              <div class="kpi-meta" id="rkpiUpdates">0 updates</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Completion Rate</div>
+              <div class="kpi-value" id="rkpiRate">0%</div>
+              <div class="progress"><div class="progress-bar green" id="rkpiRateBar" style="width:0%;"></div></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Completed / Pending</div>
+              <div class="kpi-value" id="rkpiTasks">0 / 0</div>
+              <div class="kpi-meta" id="rkpiInProg">0 in progress • 0 blocked</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Errors</div>
+              <div class="kpi-value" id="rkpiErrors">0</div>
+              <div class="kpi-meta" id="rkpiErrBreak">0 open • 0 resolved</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Employee-Wise Performance</h3></div>
+              <div class="card-body"><div class="chart-box"><canvas id="repEmpChart"></canvas></div></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Daily Data Collection</h3></div>
+              <div class="card-body"><div class="chart-box"><canvas id="repDailyChart"></canvas></div></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Weekly Progress</h3></div>
+              <div class="card-body"><div class="chart-box"><canvas id="repWeeklyChart"></canvas></div></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Monthly Performance</h3></div>
+              <div class="card-body"><div class="chart-box"><canvas id="repMonthlyChart"></canvas></div></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Completed &amp; Pending Tasks</h3></div>
+              <div class="card-body"><div class="chart-box sm"><canvas id="repTasksChart"></canvas></div></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Errors by Status</h3></div>
+              <div class="card-body"><div class="chart-box sm"><canvas id="repErrorsChart"></canvas></div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Employee Performance Breakdown</h3>
+            </div>
+            <div class="table-wrap" id="repEmpTableWrap"></div>
+          </div>
+        </section>
+
+        <!-- ANNOUNCEMENTS VIEW -->
+        <section id="view-announcements" class="view-section">
+          <div class="grid-main-side">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Posted Announcements</h3>
+              </div>
+              <div class="card-body" id="adminAnnouncementsList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Post New Announcement</h3>
+              </div>
+              <div class="card-body">
+                <div id="annFormError" class="form-error" role="alert"></div>
+                <form id="announcementForm" novalidate>
+                  <div class="form-group">
+                    <label class="form-label" for="annTitle">Title <span class="req">*</span></label>
+                    <input type="text" id="annTitle" class="form-control" maxlength="180" placeholder="Announcement headline" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="annPriority">Priority</label>
+                    <select id="annPriority" class="form-control">
+                      <option value="Normal">Normal</option>
+                      <option value="Important">Important</option>
+                      <option value="Urgent">Urgent</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="annMessage">Message <span class="req">*</span></label>
+                    <textarea id="annMessage" class="form-control" maxlength="3000" placeholder="Write message for all employees..." required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block" id="annSubmitBtn">Post Announcement</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROFILE VIEW -->
+        <section id="view-profile" class="view-section">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Administrator Profile</h3></div>
+              <div class="card-body">
+                <div class="profile-header">
+                  <div class="avatar avatar-lg" id="profileAvatar">-</div>
+                  <div>
+                    <h3 id="profileDisplayName">-</h3>
+                    <p class="cell-sub" id="profileDisplayRole">-</p>
+                  </div>
+                </div>
+                <div class="profile-meta-grid">
+                  <div class="meta-box">
+                    <div class="meta-box-label">Code</div>
+                    <div class="meta-box-value" id="profileCode">-</div>
+                  </div>
+                  <div class="meta-box">
+                    <div class="meta-box-label">Email</div>
+                    <div class="meta-box-value" id="profileEmail" style="word-break:break-all;">-</div>
+                  </div>
+                  <div class="meta-box">
+                    <div class="meta-box-label">Department</div>
+                    <div class="meta-box-value" id="profileDepartment">-</div>
+                  </div>
+                  <div class="meta-box">
+                    <div class="meta-box-label">Designation</div>
+                    <div class="meta-box-value" id="profileDesignation">-</div>
+                  </div>
+                </div>
+                <div id="profileFormError" class="form-error" role="alert"></div>
+                <form id="profileForm" novalidate>
+                  <div class="form-group">
+                    <label class="form-label" for="profileFullName">Full Name <span class="req">*</span></label>
+                    <input type="text" id="profileFullName" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profilePhone">Phone Number</label>
+                    <input type="tel" id="profilePhone" class="form-control" placeholder="+91 98765 43210" />
+                  </div>
+                  <button type="submit" class="btn btn-primary">Save Profile</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Change Password</h3></div>
+              <div class="card-body">
+                <div id="passwordFormError" class="form-error" role="alert"></div>
+                <form id="passwordForm" novalidate>
+                  <div class="form-group">
+                    <label class="form-label" for="currentPassword">Current Password <span class="req">*</span></label>
+                    <div class="input-password-wrap">
+                      <input type="password" id="currentPassword" class="form-control" required />
+                      <button type="button" class="password-toggle" data-toggle-password="currentPassword" aria-label="Show password"></button>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="newPassword">New Password <span class="req">*</span></label>
+                    <div class="input-password-wrap">
+                      <input type="password" id="newPassword" class="form-control" minlength="8" required />
+                      <button type="button" class="password-toggle" data-toggle-password="newPassword" aria-label="Show password"></button>
+                    </div>
+                    <span class="form-hint">Minimum 8 characters.</span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="confirmPassword">Confirm New Password <span class="req">*</span></label>
+                    <input type="password" id="confirmPassword" class="form-control" minlength="8" required />
+                  </div>
+                  <button type="submit" class="btn btn-primary">Update Password</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/vendor/chart.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
