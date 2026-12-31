@@ -15,20 +15,40 @@ async function initDatabase() {
     throw new Error('Invalid DB_NAME in .env. Use only letters, numbers, and underscores.');
   }
 
-  const connection = await mysql.createConnection({
-    host,
-    port,
-    user,
-    password,
-    multipleStatements: true
-  });
+  const useSsl = String(process.env.DB_SSL || '').toLowerCase() === 'true';
+  const sslOpts = useSsl ? { ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: false } } : {};
 
+  let connection;
   try {
+    connection = await mysql.createConnection({
+      host,
+      port,
+      user,
+      password,
+      multipleStatements: true,
+      ...sslOpts
+    });
     await connection.query(
       `CREATE DATABASE IF NOT EXISTS \`${dbName}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`
     );
     await connection.query(`USE \`${dbName}\`;`);
+  } catch (err) {
+    if (connection) {
+      await connection.end().catch(() => {});
+    }
+    // Some managed MySQL providers restrict CREATE DATABASE; connect directly to DB_NAME.
+    connection = await mysql.createConnection({
+      host,
+      port,
+      user,
+      password,
+      database: dbName,
+      multipleStatements: true,
+      ...sslOpts
+    });
+  }
 
+  try {
     const schemaPath = path.join(__dirname, '..', 'database', 'schema.sql');
     const schemaSql = fs.readFileSync(schemaPath, 'utf8');
     await connection.query(schemaSql);

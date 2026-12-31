@@ -18,6 +18,11 @@ const reportsRoutes = require('./routes/reports');
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
 
+// Trust Render/cloud reverse proxy so secure cookies and rate limiting work properly
+if (process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
+
 // Security headers (allow local assets & inline-safe styles/data URLs for images/charts)
 app.use(
   helmet({
