@@ -59,6 +59,19 @@
    - **Employee Login**: `http://localhost:4000/employee-login`
    - **Admin Login**: `http://localhost:4000/admin-login`
 
+## Free Public Deployment (Render + Free MySQL)
+
+This project includes a ready-to-use `render.yaml` Blueprint and optional `DB_SSL=true` support for cloud MySQL providers:
+
+1. Create a free MySQL-compatible database on **TiDB Cloud Serverless** (https://tidbcloud.com) or **Aiven** (https://aiven.io) and copy its `host`, `port`, `user`, `password`, and `database`.
+2. Sign in to **Render** (https://render.com) with GitHub.
+3. Click **New + → Blueprint** and select **`hasen217/vr-datatrack`**.
+4. Enter the prompted environment variables (`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, and your chosen `ADMIN_PASSWORD`).
+   - `DB_SSL=true`, `NODE_ENV=production`, and a secure `JWT_SECRET` are configured automatically.
+5. Click **Apply** — Render installs dependencies, runs `npm run init-db`, starts the server, and gives you a free public `https://vr-datatrack.onrender.com` link anyone can open.
+
+> **Note**: GitHub Pages only serves static HTML/CSS/JS and cannot run Node.js, Express, or MySQL. Use Render + free MySQL so login, daily updates, error uploads, charts, and PDF/Excel exports all work live.
+
 ## Project Structure
 
 ```
